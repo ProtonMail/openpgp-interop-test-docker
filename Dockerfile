@@ -1,4 +1,4 @@
-FROM ubuntu AS build
+FROM ubuntu:24.04 AS build
 
 # Set up essential build tools and libraries
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
@@ -110,7 +110,7 @@ RUN cargo install rsop --version ${RSOP_VERSION}
 RUN cp /root/.cargo/bin/rsop /sops
 
 # Final cleaned up image
-FROM ubuntu
+FROM ubuntu:24.04
 
 # Install dependencies
 # (libatomic1 is required by the official Node.js binaries starting from Node.js 25,
