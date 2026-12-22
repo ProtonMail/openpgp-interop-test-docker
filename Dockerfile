@@ -113,9 +113,11 @@ RUN cp /root/.cargo/bin/rsop /sops
 FROM ubuntu
 
 # Install dependencies
+# (libatomic1 is required by the official Node.js binaries starting from Node.js 25,
+# including those installed by `actions/setup-node` in jobs using this image, see https://github.com/actions/runner/pull/4640)
 RUN apt-get update -qq && apt install -y -qq --no-install-recommends \
-libnettle8 libssl3 libpcsclite1 nodejs libgpgme11 gnupg gnupg1 libsqlite3-0 \ 
-libdbus-1-3 libjson-c5 libbz2-1.0 zlib1g libjson-c5
+libnettle8 libssl3 libpcsclite1 nodejs libgpgme11 gnupg gnupg1 libsqlite3-0 \
+libdbus-1-3 libjson-c5 libbz2-1.0 zlib1g libjson-c5 libatomic1
 
 # Copy relevant sop data
 COPY --from=build /sops /sops
