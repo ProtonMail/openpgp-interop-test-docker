@@ -8,6 +8,26 @@ The test suite is provided by sequoia: https://gitlab.com/sequoia-pgp/openpgp-in
 
 It calls to each implementation using the SOP (stateless openpgp) interface.  
 
+## Running
+
+The test suite spawns a large number of threads. As in the upstream test suite,
+the image sets `RUST_MIN_STACK=20971520`, and containers should be started with
+a raised PID limit to avoid `failed to spawn thread: ... Resource temporarily unavailable`
+errors:
+
+```sh
+docker run -it --pids-limit 2000000 --entrypoint /bin/bash openpgp-test-suite
+```
+
+When using the image as a GitHub Actions job container, pass the option via
+`container.options`:
+
+```yaml
+container:
+  image: ghcr.io/protonmail/openpgp-interop-test-docker:<tag>
+  options: --pids-limit 2000000
+```
+
 ## Preinstalled implementations
 
 ### sqop

@@ -139,3 +139,6 @@ ENV GOSOP=/sops/gosop
 ENV GOSOP_V2=/sops/gosop-v2
 ENV TEST_SUITE_DIR=/test-suite
 ENV TEST_SUITE=${TEST_SUITE_DIR}/target/debug/openpgp-interoperability-test-suite
+
+# The test suite spawns many threads, which need a larger stack.
+ENV RUST_MIN_STACK=20971520
