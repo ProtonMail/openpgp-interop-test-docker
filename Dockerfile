@@ -4,7 +4,7 @@ FROM ubuntu:24.04 AS build
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
     curl build-essential git wget ca-certificates\
     # Interoperability test suite
-    clang-15 llvm pkg-config nettle-dev \
+    clang-15 llvm pkg-config nettle-dev libsqlite3-dev \
     # GnuPG dependencies
     gnupg libgpg-error-dev libgpgme-dev  \
     # RNP with Botan dependencies
@@ -34,10 +34,12 @@ RUN apt-get install -y -qq --no-install-recommends nodejs npm && \
 
 # Test Suite
 ARG TEST_SUITE_REPO=https://gitlab.com/sequoia-pgp/openpgp-interoperability-test-suite.git
-ARG TEST_SUITE_REF=7034d684ab3aa407d5c48b4e92f0ff0befc83de0
+ARG TEST_SUITE_REF=55d8f015a84d115e34d3f34ae11b14c092d73ec0
 WORKDIR /test-suite
 RUN git clone ${TEST_SUITE_REPO} . && \
     git checkout ${TEST_SUITE_REF}
+# The test suite requires nightly Rust (via its rust-toolchain.toml) for cargo's `bindeps` feature
+RUN rustup toolchain install nightly --profile minimal
 RUN cargo build
 
 # All sops will be stored here
