@@ -40,7 +40,7 @@ RUN git clone ${TEST_SUITE_REPO} . && \
     git checkout ${TEST_SUITE_REF}
 # The test suite requires nightly Rust (via its rust-toolchain.toml) for cargo's `bindeps` feature
 RUN rustup toolchain install nightly --profile minimal
-RUN cargo build
+RUN cargo build --release
 
 # All sops will be stored here
 WORKDIR /sops
@@ -140,7 +140,7 @@ ENV SQOP=/sops/sqop
 ENV GOSOP=/sops/gosop
 ENV GOSOP_V2=/sops/gosop-v2
 ENV TEST_SUITE_DIR=/test-suite
-ENV TEST_SUITE=${TEST_SUITE_DIR}/target/debug/openpgp-interoperability-test-suite
+ENV TEST_SUITE=${TEST_SUITE_DIR}/target/release/openpgp-interoperability-test-suite
 
 # The test suite spawns many threads, which need a larger stack.
 ENV RUST_MIN_STACK=20971520
