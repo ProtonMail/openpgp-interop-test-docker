@@ -34,7 +34,7 @@ RUN apt-get install -y -qq --no-install-recommends nodejs npm && \
 
 # Test Suite
 ARG TEST_SUITE_REPO=https://gitlab.com/sequoia-pgp/openpgp-interoperability-test-suite.git
-ARG TEST_SUITE_REF=e122c1636934945972cd3efcec46dc84034cd966
+ARG TEST_SUITE_REF=5458e2898786cc21cd3437f196af145e98a43f6c
 WORKDIR /test-suite
 RUN git clone ${TEST_SUITE_REPO} . && \
     git checkout ${TEST_SUITE_REF}
