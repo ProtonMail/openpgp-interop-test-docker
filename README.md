@@ -4,7 +4,7 @@ A docker image to run the openpgp interoperability test suite, with a few implem
 
 # Test suite
 
-The test suite is provided by sequoia: https://gitlab.com/sequoia-pgp/openpgp-interoperability-test-suite
+The test suite is provided by openpgp.org: https://gitlab.com/openpgp.org/openpgp-interoperability-test-suite
 
 It calls to each implementation using the SOP (stateless openpgp) interface.  
 
